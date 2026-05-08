@@ -1,0 +1,44 @@
+<html>
+
+<script>
+
+'use strict';
+
+    function getVideoId() {
+        const params = new URLSearchParams(location.search);
+        return params.get("video");
+    }
+
+    function init() {
+        const id = getVideoId();
+        if (!id) return;
+
+        // page reset
+        document.body.style.margin = "0";
+        document.body.style.height = "100vh";
+        document.body.style.background = "black";
+        document.body.style.display = "flex";
+        document.body.style.alignItems = "center";
+        document.body.style.justifyContent = "center";
+        document.body.style.overflow = "hidden";
+
+        // iframe
+        const iframe = document.createElement("iframe");
+        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&controls=1`;
+        iframe.allow = "autoplay; encrypted-media; fullscreen";
+        iframe.allowFullscreen = true;
+
+        // fullscreen but centered-safe
+        iframe.style.width = "100vw";
+        iframe.style.height = "100vh";
+        iframe.style.border = "none";
+        iframe.style.position = "absolute";
+        iframe.style.top = "0";
+        iframe.style.left = "0";
+
+        document.body.appendChild(iframe);
+    }
+
+    init();
+</script>
+</html>
